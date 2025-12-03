@@ -1,0 +1,6 @@
+[tools]
+ruby = "3.4.7"
+[tasks.test]
+description = "run minitest"
+run = "bundle exec ruby *_test.rb"
+
