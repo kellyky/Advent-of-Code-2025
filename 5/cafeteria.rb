@@ -1,6 +1,7 @@
 class Cafeteria
 
-  def self.fresh_count(ingredients)
+  # Part 1
+  def self.part_one_fresh_count(ingredients)
     pivot          = ingredients.index('')
     fresh_ranges   = Fresh.new(ingredients[0, pivot]).ranges
     ingredient_ids = Ingredients.new(ingredients[pivot + 1..]).ids
@@ -8,7 +9,12 @@ class Cafeteria
     ingredient_ids.sum do |ingredient|
       new(ingredient).fresh?(fresh_ranges) ? 1 : 0
     end
+  end
 
+  # Part 2
+  def self.part_two_fresh_count(ingredients)
+    pivot = ingredients.index('')
+    Fresh.new(ingredients[0, pivot]).uniq.length
   end
 
   private
@@ -36,6 +42,11 @@ class Fresh
       range = id.split('-').map(&:to_i)
       range.first..range.last
     end
+  end
+
+  def uniq
+    binding.irb
+    ranges.map { |range| range.to_a }.flatten.uniq
   end
 
 end
