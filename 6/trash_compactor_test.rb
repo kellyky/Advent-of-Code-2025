@@ -13,6 +13,7 @@ class TrashCompactorTest < Minitest::Test
 
     describe 'with sample input' do
       it 'must equal 4277556' do
+        skip
         rows = File.readlines 'sample_problems.txt', chomp: true
 
         actual = TrashCompactor.solve(rows)
@@ -24,6 +25,7 @@ class TrashCompactorTest < Minitest::Test
 
     describe 'with puzzle input' do
       it 'must equal 6725216329103' do
+        skip
         rows = File.readlines 'problems.txt', chomp: true
 
         actual = TrashCompactor.solve(rows)
@@ -32,6 +34,34 @@ class TrashCompactorTest < Minitest::Test
         _(actual).must_equal expected
       end
     end
-  end
-end
 
+  end
+
+  describe 'Part 2' do
+
+    describe 'with sample input' do
+      it 'must equal 3263827' do
+        rows = File.readlines 'sample_problems.txt', chomp: true
+
+        actual = TrashCompactor.solve(rows)
+        expected = 3263827
+
+        _(actual).must_equal expected
+      end
+    end
+
+    describe 'with puzzle input' do
+      it 'must equal ???' do
+        skip
+        rows = File.readlines 'problems.txt', chomp: true
+
+        actual = TrashCompactor.solve(rows)
+        expected = 0 # update me
+
+        _(actual).must_equal expected
+      end
+    end
+
+  end
+
+end

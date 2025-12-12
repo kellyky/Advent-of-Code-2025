@@ -12,8 +12,22 @@ class TrashCompactor
                 :operators
 
   def initialize(column)
-    self.operator = column.pop.to_sym
-    self.operators = column.map &:to_i
+    self.operator   = column.pop.to_sym
+    length          = column.max_by { |n| n.length }.length
+    adjusted_column = column.map { |s| s.rjust(length, ' ') }
+    adjusted_column = adjusted_column.map{ |s| s.split('') }
+
+    binding.irb
+
+    operator_data = column.map do |string|
+      string.rjust(length, " ").split('')
+    end
+
+    self.operators = operator_data.transpose.map do |data|
+      binding.irb if column.include? "328"
+      data.join.to_i
+    end
+
   end
 
   public
